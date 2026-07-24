@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="movieApp">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MovieVerse | Movie Reservation</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- AngularJS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+
+<body ng-controller="MovieController">
+    <div id="intro">
+
+    <div class="flower">
+
+        <div class="petal p1"></div>
+        <div class="petal p2"></div>
+        <div class="petal p3"></div>
+        <div class="petal p4"></div>
+        <div class="petal p5"></div>
+        <div class="petal p6"></div>
+
+        <div class="center"></div>
+
+    </div>
+
+    <h1 class="love-text">
+        MAHI 💕 DEV
+    </h1>
+
+</div>
+<body ng-controller="MovieController">
+
+    <!-- Animated Background -->
+    <div class="background"></div>
+
+    <!-- Navbar -->
+    <nav>
+
+        <div class="logo">
+
+            <i class="fa-solid fa-film"></i>
+
+            MovieVerse
+
+        </div>
+
+        <ul>
+
+           <li><a href="#home">Home</a></li>
+<li><a href="#movies">Movies</a></li>
+<li><a href="#offers">Offers</a></li>
+<li><a href="#contact">Contact</a></li>
+
+        </ul>
+
+    </nav>
+
+    <!-- Hero -->
+
+    <section class="hero" id="home">
+        <h1>Reserve Your Favourite Movie</h1>
+
+        <p>Book tickets in seconds.</p>
+
+        <input type="text"
+               placeholder="Search movie..."
+               ng-model="searchMovie">
+    </section>
+
+     
+
+    <!-- Movie Cards -->
+
+   <section class="movies" id="movies">
+    <div class="card"
+
+             ng-repeat="movie in movies | filter:searchMovie"
+
+             ng-click="selectMovie(movie)">
+
+            <img ng-src="{{movie.image}}">
+
+            <div class="overlay">
+
+                <h2>{{movie.name}}</h2>
+
+                <p>{{movie.genre}}</p>
+
+                <span>⭐ {{movie.rating}}</span>
+
+            </div>
+
+        </div>
+
+   </section>
+
+   
+
+    <!-- Booking Section -->
+
+    <section class="booking" ng-show="selectedMovie">
+
+        <h2>{{selectedMovie.name}}</h2>
+
+        <img ng-src="{{selectedMovie.image}}" class="poster">
+
+        <h3>Select Date</h3>
+
+        <input type="date">
+
+        <h3>Select Time</h3>
+
+        <select>
+
+            <option>10:00 AM</option>
+
+            <option>1:00 PM</option>
+
+            <option>4:00 PM</option>
+
+            <option>7:00 PM</option>
+
+            <option>10:00 PM</option>
+
+        </select>
+
+        <h3>Select Seats</h3>
+
+        <div class="seats">
+
+            <div class="seat"
+
+                 ng-repeat="seat in seats"
+
+                 ng-click="toggleSeat(seat)"
+
+                 ng-class="{selected:seat.selected}">
+
+                {{seat.number}}
+
+            </div>
+
+        </div>
+
+        <button class="book-btn">
+
+            Book Now
+
+        </button>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+       
+
+        <section class="offers" id="offers">
+
+    <h1 class="section-title">
+        🔥 Special Offers
+    </h1>
+
+    <div class="offer-container">
+
+        <div class="offer-card">
+
+            <i class="fa-solid fa-ticket"></i>
+
+            <h2>Buy 1 Get 1</h2>
+
+            <p>
+                Every Friday on selected movies.
+            </p>
+
+        </div>
+
+        <div class="offer-card">
+
+            <i class="fa-solid fa-popcorn"></i>
+
+            <h2>Free Popcorn</h2>
+
+            <p>
+                Get free popcorn with Premium tickets.
+            </p>
+
+        </div>
+
+        <div class="offer-card">
+
+            <i class="fa-solid fa-user-graduate"></i>
+
+            <h2>Student Discount</h2>
+
+            <p>
+                Flat 20% OFF with valid Student ID.
+            </p>
+
+        </div>
+
+        <div class="offer-card">
+
+            <i class="fa-solid fa-credit-card"></i>
+
+            <h2>Bank Offer</h2>
+
+            <p>
+                ₹200 Cashback on HDFC Cards.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="contact" id="contact">
+
+    <h1 class="section-title">
+        Contact Us
+    </h1>
+
+    <div class="contact-container">
+
+        <div class="contact-box">
+
+            <i class="fa-solid fa-location-dot"></i>
+
+            <h3>Address</h3>
+
+            <p>
+                Vadodara, Gujarat, India
+            </p>
+
+        </div>
+
+        <div class="contact-box">
+
+            <i class="fa-solid fa-phone"></i>
+
+            <h3>Phone</h3>
+
+            <p>
+                +91 9876543210
+            </p>
+
+        </div>
+
+        <div class="contact-box">
+
+            <i class="fa-solid fa-envelope"></i>
+
+            <h3>Email</h3>
+
+            <p>
+                movieverse@gmail.com
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+        © 2026 MovieVerse | Designed by DEV-MAHI
+
+    </footer>
+
+    <script src="app.js"></script>
+
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>

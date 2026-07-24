@@ -1,0 +1,1613 @@
+/* ===========================
+   GOOGLE FONT
+=========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    background:#050816;
+    color:white;
+    overflow-x:hidden;
+    min-height:100vh;
+    position:relative;
+
+}
+
+/*=============================
+Animated Background
+==============================*/
+
+.background{
+
+    position:fixed;
+    width:100%;
+    height:100%;
+    left:0;
+    top:0;
+
+    background:
+    radial-gradient(circle at 20% 20%,#4d00ff44,transparent 35%),
+    radial-gradient(circle at 80% 30%,#00d9ff33,transparent 30%),
+    radial-gradient(circle at 50% 90%,#ff00ff22,transparent 35%),
+    #050816;
+
+    z-index:-5;
+
+    animation:bgMove 10s infinite alternate;
+
+}
+
+@keyframes bgMove{
+
+    from{
+
+        filter:hue-rotate(0deg);
+
+        transform:scale(1);
+
+    }
+
+    to{
+
+        filter:hue-rotate(40deg);
+
+        transform:scale(1.08);
+
+    }
+
+}
+
+/*==============================
+Scrollbar
+===============================*/
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#111;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#00e5ff;
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#00ffff;
+
+}
+
+/*==============================
+NAVBAR
+==============================*/
+
+nav{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:20px 8%;
+
+    position:sticky;
+
+    top:0;
+
+    backdrop-filter:blur(15px);
+
+    background:rgba(0,0,0,.35);
+
+    z-index:999;
+
+    border-bottom:1px solid rgba(255,255,255,.1);
+
+}
+
+.logo{
+
+    font-size:30px;
+
+    color:#00f7ff;
+
+    font-weight:700;
+
+    text-shadow:0 0 20px cyan;
+
+}
+
+.logo i{
+
+    margin-right:10px;
+
+    color:#00f7ff;
+
+}
+
+nav ul{
+
+    display:flex;
+
+    list-style:none;
+
+    gap:35px;
+
+}
+
+nav ul li a{
+
+    color:white;
+
+    text-decoration:none;
+
+    font-size:18px;
+
+    transition:.4s;
+
+    position:relative;
+
+}
+
+nav ul li a:hover{
+
+    color:#00ffff;
+
+}
+
+nav ul li a::after{
+
+    content:'';
+
+    position:absolute;
+
+    width:0%;
+
+    height:2px;
+
+    left:0;
+
+    bottom:-5px;
+
+    background:#00ffff;
+
+    transition:.4s;
+
+}
+
+nav ul li a:hover::after{
+
+    width:100%;
+
+}
+
+/*=========================
+Hero Section
+==========================*/
+
+.hero{
+
+    min-height:80vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:40px;
+
+}
+
+.hero h1{
+
+    font-size:65px;
+
+    font-weight:800;
+
+    color:white;
+
+    text-shadow:
+
+    0 0 10px cyan,
+
+    0 0 20px cyan,
+
+    0 0 40px #00e5ff;
+
+}
+
+.hero p{
+
+    margin-top:20px;
+
+    font-size:22px;
+
+    color:#d4d4d4;
+
+}
+
+.hero input{
+
+    margin-top:35px;
+
+    width:420px;
+
+    max-width:90%;
+
+    padding:16px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:50px;
+
+    background:#111b36;
+
+    color:white;
+
+    font-size:18px;
+
+    box-shadow:
+
+    0 0 15px #00f7ff55;
+
+    transition:.4s;
+
+}
+
+.hero input:focus{
+
+    box-shadow:
+
+    0 0 25px cyan;
+
+}
+
+/*=========================
+Section Title
+==========================*/
+
+section{
+
+    width:100%;
+
+    padding:60px 8%;
+
+}
+/*========================================
+        MOVIE SECTION
+=========================================*/
+
+.movies{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+    gap:35px;
+
+    margin-top:20px;
+
+}
+
+/*========================================
+            MOVIE CARD
+=========================================*/
+
+.card{
+
+    position:relative;
+
+    height:430px;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    cursor:pointer;
+
+    background:#111;
+
+    transition:0.5s;
+
+    box-shadow:
+    0 0 15px rgba(0,255,255,.2);
+
+}
+
+.card:hover{
+
+    transform:translateY(-12px) scale(1.03);
+
+    box-shadow:
+    0 0 20px cyan,
+    0 0 40px #00ffff,
+    0 0 60px #008cff;
+
+}
+
+/*========================================
+        MOVIE IMAGE
+=========================================*/
+
+.card img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    transition:0.7s;
+
+}
+
+.card:hover img{
+
+    transform:scale(1.15);
+
+    filter:brightness(.45);
+
+}
+
+/*========================================
+            OVERLAY
+=========================================*/
+
+.overlay{
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-100%;
+
+    width:100%;
+
+    padding:25px;
+
+    background:linear-gradient(
+
+        transparent,
+
+        rgba(0,0,0,.95)
+
+    );
+
+    transition:.5s;
+
+}
+
+.card:hover .overlay{
+
+    bottom:0;
+
+}
+
+/*========================================
+        MOVIE TITLE
+=========================================*/
+
+.overlay h2{
+
+    font-size:28px;
+
+    color:#00ffff;
+
+    margin-bottom:10px;
+
+    text-shadow:
+
+    0 0 10px cyan;
+
+}
+
+/*========================================
+        MOVIE GENRE
+=========================================*/
+
+.overlay p{
+
+    color:#dddddd;
+
+    font-size:17px;
+
+    margin-bottom:15px;
+
+}
+
+/*========================================
+            RATING
+=========================================*/
+
+.overlay span{
+
+    display:inline-block;
+
+    padding:8px 16px;
+
+    border-radius:30px;
+
+    background:#00e5ff;
+
+    color:#111;
+
+    font-weight:700;
+
+    box-shadow:
+
+    0 0 15px cyan;
+
+}
+
+/*========================================
+      GLOWING BORDER EFFECT
+=========================================*/
+
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-2px;
+
+    background:linear-gradient(
+
+        45deg,
+
+        cyan,
+
+        blue,
+
+        purple,
+
+        cyan
+
+    );
+
+    z-index:-1;
+
+    filter:blur(18px);
+
+    opacity:0;
+
+    transition:.5s;
+
+}
+
+.card:hover::before{
+
+    opacity:1;
+
+}
+
+/*========================================
+        CARD SHINE EFFECT
+=========================================*/
+
+.card::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:-120%;
+
+    left:-60%;
+
+    width:60%;
+
+    height:300%;
+
+    background:rgba(255,255,255,.15);
+
+    transform:rotate(25deg);
+
+    transition:.7s;
+
+}
+
+.card:hover::after{
+
+    left:150%;
+
+}
+
+/*========================================
+        MOVIE SECTION TITLE
+=========================================*/
+
+.movies-title{
+
+    text-align:center;
+
+    font-size:42px;
+
+    margin-bottom:45px;
+
+    color:white;
+
+    text-shadow:
+
+    0 0 15px cyan;
+
+}
+
+/*========================================
+        SMALL MOVIE DETAILS
+=========================================*/
+
+.movie-info{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-top:15px;
+
+    color:#ddd;
+
+    font-size:15px;
+
+}
+
+.movie-info i{
+
+    color:#ffd700;
+
+}
+
+/*========================================
+      WATCH TRAILER BUTTON
+=========================================*/
+
+.trailer-btn{
+
+    margin-top:18px;
+
+    width:100%;
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:30px;
+
+    background:#00d9ff;
+
+    color:#111;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.4s;
+
+}
+
+.trailer-btn:hover{
+
+    background:#00ffff;
+
+    box-shadow:
+
+    0 0 20px cyan;
+
+    transform:scale(1.05);
+
+}
+
+/*========================================
+      FLOATING ANIMATION
+=========================================*/
+
+@keyframes floating{
+
+    0%{
+
+        transform:translateY(0px);
+
+    }
+
+    50%{
+
+        transform:translateY(-8px);
+
+    }
+
+    100%{
+
+        transform:translateY(0px);
+
+    }
+
+}
+
+.card:nth-child(odd){
+
+    animation:floating 5s infinite ease-in-out;
+
+}
+
+.card:nth-child(even){
+
+    animation:floating 6s infinite ease-in-out;
+
+}
+/*========================================
+            BOOKING SECTION
+=========================================*/
+
+.booking{
+
+    margin-top:60px;
+
+    padding:40px;
+
+    background:rgba(17,27,54,0.9);
+
+    border-radius:20px;
+
+    box-shadow:
+    0 0 25px rgba(0,255,255,.3);
+
+    text-align:center;
+
+}
+
+.booking h2{
+
+    font-size:38px;
+
+    color:#00ffff;
+
+    margin-bottom:20px;
+
+    text-shadow:0 0 15px cyan;
+
+}
+
+.poster{
+
+    width:260px;
+
+    border-radius:15px;
+
+    margin:20px auto;
+
+    display:block;
+
+    box-shadow:
+    0 0 20px cyan;
+
+}
+
+.booking h3{
+
+    margin-top:25px;
+
+    margin-bottom:10px;
+
+    color:white;
+
+    font-size:22px;
+
+}
+
+/*========================================
+      DATE & TIME INPUTS
+=========================================*/
+
+.booking input,
+.booking select{
+
+    width:300px;
+
+    max-width:100%;
+
+    padding:14px;
+
+    margin-top:10px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:30px;
+
+    background:#10152d;
+
+    color:white;
+
+    font-size:16px;
+
+    box-shadow:0 0 10px rgba(0,255,255,.3);
+
+}
+
+.booking input:focus,
+.booking select:focus{
+
+    box-shadow:0 0 20px cyan;
+
+}
+
+/*========================================
+          SEAT LAYOUT
+=========================================*/
+
+.seats{
+
+    display:grid;
+
+    grid-template-columns:repeat(8,50px);
+
+    justify-content:center;
+
+    gap:12px;
+
+    margin-top:30px;
+
+}
+
+/*========================================
+             SINGLE SEAT
+=========================================*/
+
+.seat{
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:8px;
+
+    background:#222;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    border:2px solid #333;
+
+}
+
+.seat:hover{
+
+    background:#00e5ff;
+
+    color:black;
+
+    transform:scale(1.1);
+
+    box-shadow:0 0 15px cyan;
+
+}
+
+/*========================================
+          SELECTED SEAT
+=========================================*/
+
+.selected{
+
+    background:#00ff95 !important;
+
+    color:black !important;
+
+    font-weight:bold;
+
+    box-shadow:0 0 20px #00ff95;
+
+}
+
+/*========================================
+           BOOK BUTTON
+=========================================*/
+
+.book-btn{
+
+    margin-top:40px;
+
+    padding:16px 45px;
+
+    border:none;
+
+    border-radius:40px;
+
+    background:linear-gradient(45deg,#00d9ff,#006eff);
+
+    color:white;
+
+    font-size:20px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.4s;
+
+    box-shadow:0 0 20px cyan;
+
+}
+
+.book-btn:hover{
+
+    transform:translateY(-5px) scale(1.05);
+
+    box-shadow:
+    0 0 20px cyan,
+    0 0 40px cyan,
+    0 0 60px blue;
+
+}
+
+/*========================================
+       BOOK BUTTON CLICK
+=========================================*/
+
+.book-btn:active{
+
+    transform:scale(.95);
+
+}
+
+/*========================================
+         BOOKING SUMMARY
+=========================================*/
+
+.summary{
+
+    margin-top:40px;
+
+    background:#0d132b;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    box-shadow:0 0 20px rgba(0,255,255,.25);
+
+}
+
+.summary h3{
+
+    color:#00ffff;
+
+    margin-bottom:15px;
+
+}
+
+.summary p{
+
+    margin:8px 0;
+
+    color:#ddd;
+
+    font-size:17px;
+
+}
+/*========================================
+            FOOTER
+=========================================*/
+
+footer{
+
+    margin-top:80px;
+
+    padding:25px;
+
+    text-align:center;
+
+    background:#0b1023;
+
+    color:#cccccc;
+
+    border-top:1px solid rgba(255,255,255,.1);
+
+    font-size:16px;
+
+}
+
+/*========================================
+        GLOWING BUTTON EFFECT
+=========================================*/
+
+.book-btn{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.book-btn::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-120%;
+
+    width:100%;
+
+    height:100%;
+
+    background:linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        rgba(255,255,255,.4),
+
+        transparent
+
+    );
+
+    transition:.7s;
+
+}
+
+.book-btn:hover::before{
+
+    left:120%;
+
+}
+
+/*========================================
+        INPUT PLACEHOLDER
+=========================================*/
+
+input::placeholder{
+
+    color:#bfbfbf;
+
+}
+
+/*========================================
+        SMOOTH FADE ANIMATION
+=========================================*/
+
+.hero,
+.movies,
+.booking,
+footer{
+
+    animation:fadeUp 1s ease;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*========================================
+      RESPONSIVE DESIGN
+=========================================*/
+
+@media(max-width:992px){
+
+nav{
+
+    flex-direction:column;
+
+    gap:20px;
+
+}
+
+nav ul{
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+}
+
+.hero h1{
+
+    font-size:48px;
+
+}
+
+.movies{
+
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+
+}
+
+.seats{
+
+    grid-template-columns:repeat(6,45px);
+
+}
+
+}
+
+@media(max-width:768px){
+
+.hero{
+
+    min-height:60vh;
+
+}
+
+.hero h1{
+
+    font-size:38px;
+
+}
+
+.hero p{
+
+    font-size:18px;
+
+}
+
+.hero input{
+
+    width:100%;
+
+}
+
+.booking{
+
+    padding:25px;
+
+}
+
+.poster{
+
+    width:220px;
+
+}
+
+.seats{
+
+    grid-template-columns:repeat(5,45px);
+
+}
+
+.book-btn{
+
+    width:100%;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.logo{
+
+    font-size:24px;
+
+}
+
+nav ul{
+
+    gap:15px;
+
+}
+
+nav ul li a{
+
+    font-size:15px;
+
+}
+
+.hero h1{
+
+    font-size:30px;
+
+}
+
+.hero p{
+
+    font-size:16px;
+
+}
+
+.card{
+
+    height:360px;
+
+}
+
+.overlay h2{
+
+    font-size:22px;
+
+}
+
+.overlay p{
+
+    font-size:14px;
+
+}
+
+.booking h2{
+
+    font-size:28px;
+
+}
+
+.poster{
+
+    width:180px;
+
+}
+
+.seats{
+
+    grid-template-columns:repeat(4,45px);
+
+}
+
+.seat{
+
+    width:40px;
+
+    height:40px;
+
+    font-size:14px;
+
+}
+
+footer{
+
+    font-size:14px;
+
+}
+
+}
+
+/*========================================
+        GLOWING TEXT SELECTION
+=========================================*/
+
+::selection{
+
+    background:#00ffff;
+
+    color:#000;
+
+}
+
+/*========================================
+        REMOVE IMAGE DRAG
+=========================================*/
+
+img{
+
+    user-select:none;
+
+    -webkit-user-drag:none;
+
+}
+/*====================================
+        SECTION TITLE
+=====================================*/
+
+.section-title{
+
+    text-align:center;
+
+    font-size:45px;
+
+    margin-bottom:50px;
+
+    color:#00ffff;
+
+    text-shadow:
+    0 0 15px cyan;
+
+}
+
+/*====================================
+        OFFERS SECTION
+=====================================*/
+
+.offers{
+
+    padding:80px 8%;
+
+}
+
+.offer-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:30px;
+
+}
+
+.offer-card{
+
+    background:#10152d;
+
+    padding:35px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    transition:.4s;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 0 15px rgba(0,255,255,.15);
+
+}
+
+.offer-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:
+    0 0 20px cyan,
+    0 0 40px cyan;
+
+}
+
+.offer-card i{
+
+    font-size:55px;
+
+    color:#00ffff;
+
+    margin-bottom:20px;
+
+}
+
+.offer-card h2{
+
+    margin-bottom:15px;
+
+    color:white;
+
+}
+
+.offer-card p{
+
+    color:#cfcfcf;
+
+    line-height:1.6;
+
+}
+
+/*====================================
+        CONTACT SECTION
+=====================================*/
+
+.contact{
+
+    padding:80px 8%;
+
+}
+
+.contact-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+    gap:30px;
+
+}
+
+.contact-box{
+
+    background:#10152d;
+
+    padding:35px;
+
+    text-align:center;
+
+    border-radius:20px;
+
+    transition:.4s;
+
+    box-shadow:
+    0 0 15px rgba(0,255,255,.15);
+
+}
+
+.contact-box:hover{
+
+    transform:scale(1.05);
+
+    box-shadow:
+    0 0 20px cyan,
+    0 0 40px cyan;
+
+}
+
+.contact-box i{
+
+    font-size:50px;
+
+    color:#00ffff;
+
+    margin-bottom:20px;
+
+}
+
+.contact-box h3{
+
+    margin-bottom:15px;
+
+    color:white;
+
+}
+
+.contact-box p{
+
+    color:#cfcfcf;
+
+}
+
+/*====================================
+      RESPONSIVE
+=====================================*/
+
+@media(max-width:768px){
+
+.section-title{
+
+    font-size:35px;
+
+}
+
+.offer-card,
+.contact-box{
+
+    padding:25px;
+
+}
+
+}
+
+
+
+
+/*==========================
+      INTRO ANIMATION
+===========================*/
+
+#intro{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100vh;
+
+    background:#050816;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:99999;
+
+    animation:introHide 5s forwards;
+
+}
+
+/* Flower */
+
+.flower{
+
+    position:relative;
+
+    width:180px;
+
+    height:180px;
+
+    animation:bloom 2s ease forwards;
+
+}
+
+/* Petals */
+
+.petal{
+
+    position:absolute;
+
+    width:80px;
+
+    height:80px;
+
+    background:linear-gradient(45deg,#ff4fa0,#ff87c9);
+
+    border-radius:50% 50% 0 50%;
+
+    transform-origin:bottom right;
+
+    opacity:0;
+
+    animation:petalOpen 1.5s forwards;
+
+}
+
+.p1{transform:rotate(0deg) translate(40px);}
+.p2{transform:rotate(60deg) translate(40px);}
+.p3{transform:rotate(120deg) translate(40px);}
+.p4{transform:rotate(180deg) translate(40px);}
+.p5{transform:rotate(240deg) translate(40px);}
+.p6{transform:rotate(300deg) translate(40px);}
+
+.center{
+
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    width:45px;
+    height:45px;
+
+    transform:translate(-50%,-50%);
+
+    background:gold;
+
+    border-radius:50%;
+
+    box-shadow:0 0 25px yellow;
+
+}
+
+.love-text{
+
+    margin-top:60px;
+
+    font-size:60px;
+
+    color:white;
+
+    letter-spacing:4px;
+
+    text-shadow:
+    0 0 15px hotpink,
+    0 0 35px deeppink,
+    0 0 60px violet;
+
+    opacity:0;
+
+    animation:textShow 2s forwards;
+    animation-delay:1.8s;
+
+}
+
+/* Animations */
+
+@keyframes bloom{
+
+    from{
+
+        transform:scale(.2) rotate(-180deg);
+
+    }
+
+    to{
+
+        transform:scale(1) rotate(0deg);
+
+    }
+
+}
+
+@keyframes petalOpen{
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+@keyframes textShow{
+
+    from{
+
+        opacity:0;
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes introHide{
+
+    0%,90%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        opacity:0;
+        visibility:hidden;
+        pointer-events:none;
+
+    }
+
+}
